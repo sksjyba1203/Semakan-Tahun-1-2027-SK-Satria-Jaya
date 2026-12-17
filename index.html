@@ -201,7 +201,7 @@
       <div id="resultContainer"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="suratSection" style="display: none;">
       <h3 style="margin-top:0;">Surat Pendaftaran &amp; Senarai Keperluan Tahun 1 (2027)</h3>
       <p class="hint" style="margin-bottom:12px;">Tekan butang di bawah untuk memuat turun surat rasmi dalam format PDF (A4).</p>
       <button class="btn btn-pdf" onclick="muatTurunPDF()">📄 Muat Turun Surat Pendaftaran (PDF A4)</button>
@@ -447,19 +447,22 @@
     });
 
     function cariMurid() {
-      const q = inputEl.value.trim().toUpperCase();
+    const q = inputEl.value.trim().toUpperCase();
       const box = document.getElementById("resultContainer");
+      const suratBox = document.getElementById("suratSection");
       if (q.length < 3) {
+        suratBox.style.display = "none";
         box.innerHTML = `<div class="no-result">Sila masukkan sekurang-kurangnya 3 huruf nama murid.</div>`;
         return;
       }
 
       const matches = senaraiMurid.filter(m => m.nama.toUpperCase().includes(q));
       if (matches.length === 0) {
+        suratBox.style.display = "none";
         box.innerHTML = `<div class="no-result">Tiada rekod dijumpai untuk "<strong>${q}</strong>". Sila semak ejaan atau hubungi pihak sekolah.</div>`;
         return;
       }
-
+suratBox.style.display = "block";
       box.innerHTML = matches.map(m => {
         const k = infoKelas[m.kelas] || { guru: "-", wa: "" };
         const waBtn = k.wa
